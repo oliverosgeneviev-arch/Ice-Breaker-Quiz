@@ -1,0 +1,326 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(155deg,#e8501f 0%,#c0312b 55%,#8e1818 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.screen{display:none;width:100%;max-width:860px;animation:fadeUp .45s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.gh{text-align:center;color:#fff;margin-bottom:20px}
+.gh .ico{font-size:3em;display:block;margin-bottom:2px}
+.gh h1{font-size:2.5em;font-weight:900;letter-spacing:-1px;text-shadow:0 3px 12px rgba(0,0,0,.25)}
+.gh .sub{font-size:.95em;opacity:.8;margin-top:4px}
+
+.card{background:rgba(255,255,255,.13);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.22);border-radius:22px;padding:32px;color:#fff;text-align:center}
+.card h2{font-size:1.65em;font-weight:700;margin-bottom:8px}
+.card .desc{font-size:1em;opacity:.88;line-height:1.65}
+
+.hr{height:1px;background:rgba(255,255,255,.2);margin:18px 0}
+
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);border-radius:30px;padding:5px 18px;font-size:.8em;font-weight:700;margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+
+.part-grid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.part-card{flex:1;min-width:175px;max-width:240px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:20px 14px}
+.part-card .pico{font-size:2.3em;margin-bottom:6px}
+.part-card .plbl{font-weight:700;font-size:.8em;opacity:.65;letter-spacing:.5px;text-transform:uppercase}
+.part-card .pname{font-size:1.28em;font-weight:800;margin:4px 0}
+.part-card .pdesc{font-size:.83em;opacity:.72}
+
+.btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:16px}
+.btn{padding:13px 27px;border:none;border-radius:40px;font-family:'Poppins',sans-serif;font-size:.97em;font-weight:700;cursor:pointer;transition:all .22s ease;letter-spacing:.3px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.btn:active{transform:none}
+.btn-white{background:#fff;color:#c0312b}
+.btn-green{background:#27ae60;color:#fff}
+.btn-red{background:#e74c3c;color:#fff}
+.btn-orange{background:#e67e22;color:#fff}
+.btn-ghost{background:rgba(0,0,0,.22);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.btn-xl{font-size:1.12em;padding:15px 40px}
+.btn-vote{font-size:1.04em;padding:14px 28px;min-width:185px}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+
+.prog-wrap{color:#fff;margin-bottom:15px}
+.prog-lbl{font-size:.82em;opacity:.72;margin-bottom:6px;font-weight:600}
+.prog-bar{background:rgba(255,255,255,.18);border-radius:8px;height:7px;overflow:hidden}
+.prog-fill{background:#fff;height:100%;border-radius:8px;transition:width .5s ease}
+
+.emojis{font-size:4em;margin:20px 0;letter-spacing:6px;animation:pulse 2.2s ease-in-out infinite;line-height:1.3}
+
+.stmt{background:rgba(255,255,255,.93);color:#1a1a1a;border-radius:16px;padding:22px 26px;font-size:1.18em;font-style:italic;font-weight:600;margin:18px 0;line-height:1.55}
+
+.reveal-box{background:rgba(255,255,255,.17);border:2px solid rgba(255,255,255,.38);border-radius:16px;padding:20px;margin-top:16px;display:none;animation:popIn .45s ease both}
+.reveal-box.show{display:block}
+.rv-title{font-size:1.65em;font-weight:800;margin-bottom:6px}
+.rv-exp{font-size:.9em;opacity:.88;line-height:1.55}
+
+.result-box{border-radius:16px;padding:20px;margin-top:16px;display:none;animation:popIn .45s ease both}
+.result-box.show{display:block}
+.rb-policy{background:rgba(39,174,96,.28);border:2px solid #27ae60}
+.rb-myth{background:rgba(231,76,60,.28);border:2px solid #e74c3c}
+.rb-ico{font-size:2.8em;margin-bottom:4px}
+.rb-label{font-size:1.5em;font-weight:800}
+.rb-exp{font-size:.9em;margin-top:8px;opacity:.9;line-height:1.55}
+
+.rules{text-align:left;list-style:none;margin:12px 0;padding:0}
+.rules li{padding:7px 0 7px 6px;font-size:.97em;opacity:.88;border-bottom:1px solid rgba(255,255,255,.1)}
+.rules li:last-child{border-bottom:none}
+.rules li::before{content:'▶  ';color:#f1c40f;font-size:.78em}
+
+.legend{display:flex;gap:13px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.leg{border-radius:12px;padding:13px 20px;font-weight:700;font-size:.95em}
+.leg-p{background:rgba(39,174,96,.25);border:2px solid #27ae60}
+.leg-m{background:rgba(231,76,60,.25);border:2px solid #e74c3c}
+
+.sel{box-shadow:0 0 0 4px #fff!important;transform:scale(1.06)!important}
+
+.trophy-ico{font-size:4.5em;display:block;margin:8px 0;animation:popIn .7s ease both}
+.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+</style>
+
+<div id="s-intro" class="screen active"></div>
+<div id="s-ei" class="screen"></div>
+<div id="s-eq" class="screen"></div>
+<div id="s-pi" class="screen"></div>
+<div id="s-pq" class="screen"></div>
+<div id="s-end" class="screen"></div>
+
+<script>
+const EQ=[
+  {e:'🍎  📚  🏫',q:'What does this represent?',a:'Basic Education / School',x:'An apple 🍎, books 📚, and a school building 🏫 — the classic symbols of formal education!'},
+  {e:'🇵🇭  📖  1️⃣2️⃣',q:'Name this landmark education program!',a:'K to 12 Program',x:'Philippines 🇵🇭 + Learning 📖 + Grade 12 1️⃣2️⃣ = the K to 12 Basic Education Program!'},
+  {e:'💪  📗  ⭐',q:'Which DepEd curriculum reform is this?',a:'MATATAG Curriculum',x:'"Matatag" means strong & firm in Filipino 💪 — representing DepEd\'s 2023 curriculum reform!'},
+  {e:'🔧  💻  🎨',q:'Which K to 12 track do these emojis show?',a:'TVL / TLE Track',x:'Tools 🔧 + Technology 💻 + Arts & Crafts 🎨 = Technical-Vocational-Livelihood Track!'},
+  {e:'🏅  👨‍🔧  📜',q:'What certification process is this?',a:'TESDA NC II Certification',x:'Medal 🏅 + Skilled Worker 👨‍🔧 + Certificate 📜 = Earning your TESDA National Certificate II!'},
+  {e:'🧊  💥  😄',q:'What activity are we doing right now?!',a:'ICE BREAKER! 🎉',x:'Breaking the ice 🧊💥 and having a blast 😄 — that\'s exactly what you\'re doing right now!'},
+];
+
+const PQ=[
+  {
+    s:'"EPP has been part of the Philippine basic education curriculum since the 1970s."',
+    a:'policy',
+    x:'✅ REAL POLICY! EPP (Edukasyon sa Pagpapahalaga at Pantahanan at Pangkabuhayan) and its predecessor subjects such as Home Economics and Livelihood Education have been part of the Philippine curriculum since the 1970s curriculum reform.'
+  },
+  {
+    s:'"Under K to 12, TVL graduates automatically receive TESDA NC II certification upon graduation."',
+    a:'myth',
+    x:'❌ EDUCATIONAL MYTH! TVL graduates do NOT automatically receive TESDA NC II upon graduation. They must separately register for and PASS TESDA\'s competency assessment exam to earn the National Certificate.'
+  },
+  {
+    s:'"The MATATAG Curriculum was launched in 2023 to decongest and refocus the K to 12 program."',
+    a:'policy',
+    x:'✅ REAL POLICY! The MATATAG Curriculum was officially launched by DepEd in 2023 to reduce content overload and sharpen learning outcomes across the K to 12 basic education program.'
+  },
+];
+
+let eI=0,pI=0;
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  el.style.animation='none';el.offsetHeight;el.style.animation='';
+  el.classList.add('active');
+}
+
+/* ── INTRO ── */
+function buildIntro(){
+  document.getElementById('s-intro').innerHTML=`
+<div class="gh"><span class="ico">🎉</span><h1>SEMINAR ENERGIZER</h1><p class="sub">Interactive Icebreaker &nbsp;·&nbsp; 2 Parts</p></div>
+<div class="card">
+  <div class="badge">🔥 Let's Warm Up!</div>
+  <h2>Welcome, Participants! 👋</h2>
+  <p class="desc">Get energized before today's seminar with two fun activities!</p>
+  <div class="part-grid">
+    <div class="part-card"><div class="pico">🤔</div><div class="plbl">Part 1</div><div class="pname">Emoji Quiz</div><div class="pdesc">Decode the emojis &amp; shout your answer!</div></div>
+    <div class="part-card"><div class="pico">📋❌</div><div class="plbl">Part 2</div><div class="pname">Policy or Myth?</div><div class="pdesc">Spot the real policy from the myth!</div></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-white btn-xl" onclick="goEI()">Let's Go! 🚀</button></div>
+</div>`;
+  go('s-intro');
+}
+
+/* ── EMOJI INTRO ── */
+function goEI(){
+  document.getElementById('s-ei').innerHTML=`
+<div class="gh"><span class="ico">🤔</span><h1>EMOJI QUIZ</h1><p class="sub">Part 1 of 2 &nbsp;·&nbsp; ${EQ.length} Rounds</p></div>
+<div class="card">
+  <h2>How to Play</h2><div class="hr"></div>
+  <ul class="rules">
+    <li>A set of emojis will flash on screen each round</li>
+    <li>Participants shout out or type in chat what they represent</li>
+    <li>The facilitator clicks <strong>Reveal Answer</strong> to show the correct answer</li>
+    <li>No wrong guesses — just have fun! 😄</li>
+  </ul>
+  <div class="hr"></div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="buildIntro()">← Back</button>
+    <button class="btn btn-white btn-xl" onclick="startEQ()">Begin! 🎯</button>
+  </div>
+</div>`;
+  go('s-ei');
+}
+
+/* ── EMOJI GAME ── */
+function startEQ(){eI=0;renderEQ();}
+
+function renderEQ(){
+  const q=EQ[eI],tot=EQ.length,pct=(eI/tot)*100,last=eI===tot-1;
+  document.getElementById('s-eq').innerHTML=`
+<div class="prog-wrap">
+  <div class="prog-lbl">Round ${eI+1} of ${tot}</div>
+  <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+</div>
+<div class="card">
+  <div class="badge">🤔 Emoji Quiz · Round ${eI+1}</div>
+  <h2>${q.q}</h2>
+  <div class="emojis">${q.e}</div>
+  <p class="desc" style="opacity:.68;font-size:.92em">🗣️ Shout your answer, then the facilitator reveals below!</p>
+  <div class="btn-row">
+    <button class="btn btn-orange" id="btn-rev" onclick="revealEQ()">🔍 Reveal Answer</button>
+  </div>
+  <div class="reveal-box" id="eq-ans">
+    <div class="rv-title">🎯 ${q.a}</div>
+    <div class="rv-exp">${q.x}</div>
+  </div>
+  <div class="hr" style="margin-top:20px"></div>
+  <div id="eq-nav" style="display:none">
+    <div class="btn-row">
+      ${last
+        ?`<button class="btn btn-white btn-xl" onclick="goPI()">Next: Policy or Myth! 📋</button>`
+        :`<button class="btn btn-white" onclick="nextEQ()">Next Round →</button>`}
+    </div>
+  </div>
+</div>`;
+  go('s-eq');
+}
+
+function revealEQ(){
+  document.getElementById('eq-ans').classList.add('show');
+  document.getElementById('eq-nav').style.display='block';
+  document.getElementById('btn-rev').disabled=true;
+}
+function nextEQ(){eI++;renderEQ();}
+
+/* ── POLICY INTRO ── */
+function goPI(){
+  document.getElementById('s-pi').innerHTML=`
+<div class="gh"><span class="ico">🧊</span><h1>POLICY OR MYTH?</h1><p class="sub">Part 2 of 2 &nbsp;·&nbsp; ${PQ.length} Statements</p></div>
+<div class="card">
+  <h2>How to Play</h2><div class="hr"></div>
+  <ul class="rules">
+    <li>A statement about Philippine education will appear on screen</li>
+    <li>Decide: is it a <strong>Real Policy</strong> or an <strong>Educational Myth?</strong></li>
+    <li>React using Google Meet reaction buttons or type in chat</li>
+    <li>The facilitator reveals the correct answer with an explanation</li>
+  </ul>
+  <div class="legend">
+    <div class="leg leg-p">📋 &nbsp;REAL POLICY</div>
+    <div class="leg leg-m">❌ &nbsp;EDUCATIONAL MYTH</div>
+  </div>
+  <div class="hr"></div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="startEQ()">← Back</button>
+    <button class="btn btn-white btn-xl" onclick="startPQ()">Start! 🎯</button>
+  </div>
+</div>`;
+  go('s-pi');
+}
+
+/* ── POLICY GAME ── */
+function startPQ(){pI=0;renderPQ();}
+
+function renderPQ(){
+  const q=PQ[pI],tot=PQ.length,pct=(pI/tot)*100,last=pI===tot-1;
+  document.getElementById('s-pq').innerHTML=`
+<div class="prog-wrap">
+  <div class="prog-lbl">Statement ${pI+1} of ${tot}</div>
+  <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+</div>
+<div class="card">
+  <div class="badge">📋 Policy or Myth · Statement ${pI+1}</div>
+  <h2>What do you think? 🤔</h2>
+  <div class="stmt">${q.s}</div>
+  <div class="btn-row">
+    <button class="btn btn-vote btn-green" id="bpol" onclick="vote('policy')">📋 &nbsp;REAL POLICY</button>
+    <button class="btn btn-vote btn-red" id="bmyth" onclick="vote('myth')">❌ &nbsp;EDUCATIONAL MYTH</button>
+  </div>
+  <div class="btn-row" style="margin-top:8px">
+    <button class="btn btn-orange" id="btn-pr" onclick="revealPQ()">🔍 Reveal Answer</button>
+  </div>
+  <div class="result-box ${q.a==='policy'?'rb-policy':'rb-myth'}" id="pq-ans">
+    <div class="rb-ico">${q.a==='policy'?'✅':'❌'}</div>
+    <div class="rb-label">${q.a==='policy'?'REAL POLICY!':'EDUCATIONAL MYTH!'}</div>
+    <div class="rb-exp">${q.x}</div>
+  </div>
+  <div class="hr" style="margin-top:20px"></div>
+  <div id="pq-nav" style="display:none">
+    <div class="btn-row">
+      ${last
+        ?`<button class="btn btn-white btn-xl" onclick="buildEnd()">Finish! 🎉</button>`
+        :`<button class="btn btn-white" onclick="nextPQ()">Next Statement →</button>`}
+    </div>
+  </div>
+</div>`;
+  go('s-pq');
+}
+
+function vote(v){
+  ['bpol','bmyth'].forEach(id=>document.getElementById(id).classList.remove('sel'));
+  document.getElementById(v==='policy'?'bpol':'bmyth').classList.add('sel');
+}
+function revealPQ(){
+  document.getElementById('pq-ans').classList.add('show');
+  document.getElementById('pq-nav').style.display='block';
+  document.getElementById('btn-pr').disabled=true;
+}
+function nextPQ(){pI++;renderPQ();}
+
+/* ── END ── */
+function buildEnd(){
+  document.getElementById('s-end').innerHTML=`
+<div class="gh"><span class="ico">🎊</span><h1>WELL DONE!</h1><p class="sub">Energizer Complete!</p></div>
+<div class="card">
+  <span class="trophy-ico">🏆</span>
+  <h2>Amazing Participation!</h2>
+  <div class="hr"></div>
+  <p class="desc" style="font-size:1.04em;line-height:1.75">
+    You decoded emojis in the <strong>Emoji Quiz</strong> 🤔<br>
+    and tested your policy knowledge in <strong>Policy or Myth?</strong> 📋<br><br>
+    Great job warming up — now let's make the most of today's seminar! 🚀🎓
+  </p>
+  <div class="hr"></div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="buildIntro()">🔄 Play Again</button>
+  </div>
+</div>`;
+  go('s-end');
+  spawnConfetti();
+}
+
+function spawnConfetti(){
+  const colors=['#fff','#f1c40f','#2ecc71','#e74c3c','#3498db','#f39c12'];
+  for(let i=0;i<55;i++){
+    const d=document.createElement('div');
+    const size=Math.random()*10+6;
+    Object.assign(d.style,{
+      position:'fixed',left:Math.random()*100+'vw',top:'-20px',
+      width:size+'px',height:size+'px',borderRadius:Math.random()>.5?'50%':'2px',
+      background:colors[Math.floor(Math.random()*colors.length)],
+      opacity:Math.random()*.8+.4,zIndex:999,pointerEvents:'none',
+      animation:`fall ${Math.random()*2.5+1.5}s ease-in ${Math.random()*1.2}s forwards`
+    });
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),4500);
+  }
+  if(!document.getElementById('fall-kf')){
+    const s=document.createElement('style');
+    s.id='fall-kf';
+    s.textContent=`@keyframes fall{to{transform:translateY(110vh) rotate(${Math.random()>0.5?'':'-'}${Math.floor(Math.random()*360+180)}deg);opacity:0}}`;
+    document.head.appendChild(s);
+  }
+}
+
+buildIntro();
+</script>
